@@ -120,6 +120,16 @@ footer .i{margin-top:5px;color:var(--gold)}
 footer a:hover{color:#fff}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding:20px 0;font-size:13px;text-align:center;color:#8fa898}
 
+.dep ul{list-style:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dep li{display:flex;gap:8px;font-size:13.5px;line-height:1.7;padding:3px 0}
+.dep li .i{color:var(--green2);margin-top:5px;font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.svc .dep{display:flex;gap:16px;align-items:flex-start}.svc .ico{margin:0}
+.bg2{background:var(--tint);border-color:transparent}
+.bg2 .chips span{background:#fff}
+.para p{color:var(--muted);margin-bottom:14px}
+@media(max-width:980px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
 @media(max-width:980px){.dgrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.msg,.split{grid-template-columns:1fr}.who{min-height:260px}}
 @media(max-width:860px){
  .burger{display:grid}
@@ -137,6 +147,39 @@ footer a:hover{color:#fff}
  .head{border-radius:28px;padding:56px 0 44px}
  .stat strong{font-size:28px}
 }
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));z-index:200}
+.top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(20,38,28,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:60}
+.top.on{opacity:1;pointer-events:auto;transform:none}
+.top svg{transform:rotate(-90deg)}
+.quick{display:none}
+.sq{width:100%;padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 15px var(--font);margin-bottom:14px;color:var(--ink)}
+.sq:focus{outline:3px solid var(--gold);outline-offset:2px}
+.side{display:none}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.sbox h4{color:var(--green);font-size:15px;padding:6px 12px 10px}
+.sbox a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;font-size:14px;color:#3d5144}
+.sbox a:hover,.sbox a.on{background:var(--tint);color:var(--green);font-weight:600}
+.dep.flash{box-shadow:0 0 0 3px var(--gold),0 18px 40px rgba(20,38,28,.12)}
+.lb figure{display:grid;gap:12px;justify-items:center}
+.lb img{max-height:80vh;max-width:90vw}
+.lb figcaption{color:#fff;font-size:14px}
+.lbx{position:absolute;top:50%;left:20px;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.lbx.r{left:auto;right:20px}.lbx.l svg{transform:rotate(180deg)}
+.lbclose{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+@media(min-width:1100px){
+ .hero .in{max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,740px) 320px;justify-content:space-between;align-items:end;gap:40px}
+ .quick{display:block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:22px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .quick h3{font-size:15px;margin-bottom:6px}
+ .quick a{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.12);margin-top:8px;font-size:14px;font-weight:600;transition:background .2s}
+ .quick a:hover{background:rgba(255,255,255,.28)}
+ .ggrid{columns:4 220px}
+}
+@media(min-width:1000px){
+ .dlay{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start}
+ .side{display:block;position:sticky;top:96px}
+ .dg2{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(min-width:1440px){.wrap,.bar{max-width:1320px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -164,6 +207,7 @@ footer a:hover{color:#fff}
 <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
 </defs></svg>
 
+<div class="prog" id="prog"></div>
 <header><div class="bar">
   <a class="brand" href="#home" data-go="home">
     <div class="logo"><svg class="i"><use href="#sprout"/></svg></div>
@@ -187,12 +231,18 @@ footer a:hover{color:#fff}
 <div class="page show" id="p-home">
   <section class="hero">
     <img alt="" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=70" onerror="this.remove()">
-    <div class="in">
+    <div class="in"><div class="main">
       <span class="pill"><svg class="i"><use href="#pin"/></svg><span data-i="loc"></span></span>
       <h1 data-i="hero_h"></h1>
       <p data-i="hero_p"></p>
       <a class="btn gold" href="#departments" data-go="departments"><span data-i="btn1"></span><svg class="i"><use href="#arrow"/></svg></a>
       <a class="btn line" href="#gallery" data-go="gallery" data-i="nav4"></a>
+    </div>
+    <aside class="quick"><h3 data-i="qk_t"></h3>
+<a href="#departments" data-go="departments"><span data-i="nav3"></span><svg class="i"><use href="#arrow"/></svg></a>
+<a href="#about" data-go="about"><span data-i="nav2"></span><svg class="i"><use href="#arrow"/></svg></a>
+<a href="#gallery" data-go="gallery"><span data-i="nav4"></span><svg class="i"><use href="#arrow"/></svg></a>
+<p style="margin-top:14px;font-size:13px;display:flex;gap:8px;align-items:center"><svg class="i"><use href="#phone"/></svg>+251 11 000 0000</p></aside>
     </div>
   </section>
 
@@ -232,12 +282,24 @@ footer a:hover{color:#fff}
     <div class="dgrid" id="homeDeps" style="margin-top:28px"></div>
     <p style="margin-top:28px"><a class="btn green" href="#departments" data-go="departments"><span data-i="deps_all"></span><svg class="i"><use href="#arrow"/></svg></a></p>
   </div></section>
+  <section class="s" style="padding-top:0"><div class="wrap">
+    <h2 data-i="svc_t"></h2><p class="sub" data-i="svc_p"></p>
+    <div class="svc" id="svc"></div>
+    <div class="two" style="margin-top:14px">
+      <div class="card bg2"><div class="ico" style="background:#fff"><svg class="i"><use href="#sprout"/></svg></div><h3 style="color:var(--green);margin-bottom:6px" data-i="s1_t"></h3><p style="color:var(--muted)" data-i="s1_p"></p></div>
+      <div class="card bg2"><div class="ico" style="background:#fff"><svg class="i"><use href="#drop"/></svg></div><h3 style="color:var(--green);margin-bottom:6px" data-i="s2_t"></h3><p style="color:var(--muted)" data-i="s2_p"></p></div>
+    </div>
+  </div></section>
 </div>
 
 <!-- ABOUT -->
 <div class="page" id="p-about">
   <div class="head"><div class="wrap"><h1 data-i="about_t"></h1><p data-i="about_p"></p></div></div>
   <section class="s"><div class="wrap">
+    <div class="split" style="margin-bottom:14px">
+      <div class="card para"><h2 style="font-size:26px" data-i="bg_t"></h2><p data-i="bg_p1"></p><p data-i="bg_p2"></p></div>
+      <div class="card"><h2 style="font-size:26px" data-i="pr_t"></h2><ul class="checks" id="prio"></ul></div>
+    </div>
     <div class="two">
       <div class="card"><div class="ico"><svg class="i"><use href="#eye"/></svg></div><h2 style="font-size:26px" data-i="vision_t"></h2><p style="color:var(--muted)" data-i="vision_p"></p></div>
       <div class="card"><div class="ico"><svg class="i"><use href="#target"/></svg></div><h2 style="font-size:26px" data-i="mission_t"></h2><p style="color:var(--muted)" data-i="mission_p"></p></div>
@@ -253,7 +315,10 @@ footer a:hover{color:#fff}
 <!-- DEPARTMENTS -->
 <div class="page" id="p-departments">
   <div class="head"><div class="wrap"><h1 data-i="nav3"></h1><p data-i="dep_p"></p></div></div>
-  <section class="s"><div class="wrap"><div class="dgrid" id="allDeps"></div></div></section>
+  <section class="s"><div class="wrap dlay">
+  <aside class="side"><nav class="sbox" aria-label="Index"><h4 data-i="side_t"></h4><div id="dix"></div></nav></aside>
+  <div><input id="dq" class="sq" type="search" data-ph="srch_ph"><div class="dgrid dg2" id="allDeps"></div><p id="dnone" hidden style="color:var(--muted);padding:20px" data-i="srch_none"></p></div>
+</div></section>
 </div>
 
 <!-- GALLERY -->
@@ -278,7 +343,8 @@ footer a:hover{color:#fff}
 </div>
 </main>
 
-<div class="lb" id="lb"><img alt=""></div>
+<button class="top" id="top" aria-label="Top"><svg class="i"><use href="#arrow"/></svg></button>
+<div class="lb" id="lb"><button class="lbx l" data-d="-1" aria-label="Previous"><svg class="i"><use href="#arrow"/></svg></button><figure><img alt=""><figcaption id="lbc"></figcaption></figure><button class="lbx r" data-d="1" aria-label="Next"><svg class="i"><use href="#arrow"/></svg></button><button class="lbclose" aria-label="Close">✕</button></div>
 
 <footer><div class="wrap">
   <div class="fg">
@@ -297,6 +363,20 @@ footer a:hover{color:#fff}
 <script>
 /* Content: [Amharic, Afaan Oromoo, English] */
 const T={
+qk_t:["ፈጣን አገልግሎት","Tajaajila Ariifachiisaa","Quick access"],
+srch_ph:["ዘርፍ ይፈልጉ…","Kutaa barbaadi…","Search departments…"],
+srch_none:["ምንም ዘርፍ አልተገኘም።","Kutaan tokko illee hin argamne.","No department found."],
+side_t:["የዘርፎች ማውጫ","Tarreeffama Kutaalee","Department index"],
+svc_t:["ለአርሶ አደሩ የምንሰጣቸው አገልግሎቶች","Tajaajila Qonnaan Bulaaf Kennu","Services we provide to farmers"],
+svc_p:["መምሪያው በወረዳና በቀበሌ ባሉ የልማት ሠራተኞች በኩል የሚያደርሳቸው ዋና ዋና አገልግሎቶች።","Tajaajiloota ijoo Waajjirri hojjettoota misoomaa aanaa fi gandaa keessa jiran karaa ga'u.","The main services the department delivers through development agents in districts and kebeles."],
+s1_t:["ዋናው የምርት ወቅት (መኸር)","Yeroo Oomishaa Ijoo (Ganna)","Main season (Meher)"],
+s1_p:["በሰኔ እስከ መስከረም በሚዘንበው የክረምት ዝናብ ሰብል ይዘራል፤ ከጥቅምት እስከ ታኅሣሥ ይሰበሰባል። ጤፍ፣ ማሽላና በቆሎ ዋና ሰብሎች ናቸው።","Rooba gannaa Waxabajjii hanga Fuulbaanaatti roobu irratti midhaan ni facaafama; Onkoloolessa hanga Muddeetti ni walitti qabama. Xaafii, daangaa fi boqqolloon midhaan ijoo dha.","Crops are sown with the summer rains from June to September and harvested from October to December. Teff, sorghum and maize are the main crops."],
+s2_t:["ትንሹ የምርት ወቅት (በልግ)","Yeroo Oomishaa Xiqqaa (Arfaasaa)","Short season (Belg)"],
+s2_p:["ከየካቲት እስከ ግንቦት በሚዘንበው አጭር ዝናብና በመስኖ ተጨማሪ ምርት ይመረታል። አትክልትና ቀደም የሚደርሱ ሰብሎች ይመረጣሉ።","Rooba gabaabaa Gurraandhala hanga Caamsaatti roobuu fi jallisiin oomishni dabalataa oomisha. Kuduraa fi midhaan ariitiin bilchaatan filatamu.","Extra harvests come from the short rains between February and May and from irrigation. Vegetables and early-maturing crops are preferred."],
+bg_t:["ዳራ","Seenaa Gabaabaa","Background"],
+bg_p1:["የኦሮሞ ብሔረሰብ አስተዳደር በአማራ ክልል ውስጥ የሚገኝ ሲሆን ዋና ከተማው ከሚሴ ነው። አካባቢው ዝቅተኛና መካከለኛ ከፍታ ያለው ሲሆን፣ ከሰብል ምርት ጎን ለጎን የእንስሳት እርባታ ለነዋሪው ዋና የኑሮ ምንጭ ነው።","Bulchiinsi Sabaa Oromoo Naannoo Amaaraa keessatti argama; magaalaan isaa guddoo Kemisee dha. Naannichi lafa gadi-aanaa fi ol-aantummaa giddugaleessa qaba; oomisha midhaanii cinaatti horsiisni beeyladaa jireenya ummataaf madda ijoo dha.","The Oromo Nationality Administration lies in the Amhara Region, with Kemise as its main town. The area is mostly lowland and mid-altitude, and livestock raising stands beside crop farming as a main source of livelihood."],
+bg_p2:["ግብርና መምሪያው በዞን ደረጃ የግብርና ፖሊሲዎችንና ፕሮግራሞችን በወረዳዎችና በቀበሌዎች በኩል ወደ ተግባር የሚቀይር፣ ለልማት ሠራተኞች ቴክኒካዊ ድጋፍ የሚሰጥና አፈጻጸምን የሚከታተል ተቋም ነው።","Waajjirri Qonnaa sadarkaa godinaatti imaammata fi sagantaalee qonnaa aanaalee fi gandoota karaa hojiirra oolchuu, hojjettoota misoomaaf deeggarsa teeknikaa kennuu fi raawwii hordofuu irratti hojjeta.","At zone level the department turns agricultural policy and programs into action through districts and kebeles, gives technical support to development agents and tracks performance."],
+pr_t:["ስትራቴጂያዊ ቅድሚያዎች","Dursa Tarsiimoo","Strategic priorities"],
 brand:["የኦሮሞ ብሔረሰብ አስተዳደር ግብርና መምሪያ","Waajjira Qonnaa Bulchiinsa Sabaa Oromoo","Oromo Nationality Administration Agriculture Department"],
 tag:["ዘመናዊ ግብርና ለዘላቂ ልማት","Qonna Ammayyaawaa Misooma Itti Fufiinsaaf","Modern agriculture for sustainable development"],
 nav1:["መነሻ","Fuula Duraa","Home"],nav2:["ስለ እኛ","Waa'ee Keenya","About us"],nav3:["ዘርፎች","Kutaalee","Departments"],nav4:["ጋለሪ","Gaalarii","Gallery"],
@@ -362,9 +442,52 @@ document.getElementById('resp').innerHTML=T.r.map((x,i)=>{L['r'+i]=x;return `<li
 document.getElementById('values').innerHTML=T.v.map((x,i)=>{L['v'+i]=x;return `<span data-i="v${i}"></span>`}).join('');
 document.getElementById('photos').innerHTML=photos.map((p,i)=>{L['p'+i]=p[1];return `<figure><img loading="lazy" alt="" src="https://images.unsplash.com/${p[0]}?auto=format&fit=crop&w=900&q=70" onerror="this.parentElement.style.display='none'"><figcaption data-i="p${i}"></figcaption></figure>`}).join('');
 
-const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.getElementById('photos').addEventListener('click',e=>{const im=e.target.closest('figure')?.querySelector('img');if(im){lbi.src=im.src.replace('w=900','w=1600');lb.classList.add('on')}});
-lb.onclick=()=>lb.classList.remove('on');
+const dbul=[
+[["የምርጥ ዘርና የማዳበሪያ አቅርቦት ማስተባበር","የረድፍ ዘርና የጥበቃ እርሻ ዘዴዎችን ማስተማር","የምርት አሰባሰብና የድኅረ ምርት ብክነት መቀነስ"],["Dhiyeessii sanyii filatamaa fi xaa'oo walitti hidhuu","Dhaaba sarara fi mala qonnaa eegumsaa barsiisuu","Walitti qabama oomishaa fi balleessaa booda-oomishaa hir'isuu"],["Coordinate supply of improved seed and fertilizer","Teach row planting and conservation farming","Improve harvesting and cut post-harvest losses"]],
+[["የወተት፣ የስጋና የዶሮ ዝርያዎችን ማሻሻል","የመኖ ልማትና የግጦሽ መሬት አያያዝ","የክትባትና የእንስሳት ጤና አገልግሎት ማስፋፋት"],["Sanyii aannanii, foonii fi lukkuu fooyyessuu","Misooma nyaata beeyladaa fi bulchiinsa lafa dheedaa","Tajaajila talaallii fi fayyaa beeyladaa babal'isuu"],["Improve dairy, meat and poultry breeds","Develop fodder and manage grazing land","Expand vaccination and animal health services"]],
+[["አነስተኛ የመስኖ ፕሮጀክቶችን መለየትና መገንባት","የውሃ ተጠቃሚ ማህበራትን ማደራጀት","የጠብታ መስኖና ቆጣቢ የውሃ አጠቃቀም ማስተዋወቅ"],["Pirojektoota jallisii xiqqaa adda baasuu fi ijaaruu","Waldaalee fayyadamtoota bishaanii gurmeessuu","Jallisii tuqaa fi itti fayyadama bishaanii qusannaa beeksisuu"],["Identify and build small irrigation schemes","Organize water user associations","Promote drip irrigation and efficient water use"]],
+[["የተራቆቱ ተፋሰሶችን በእርከንና በችግኝ ማልማት","የአፈር ለምነትን መጠበቅና የአፈር መሸርሸርን መከላከል","በማኅበረሰብ ተሳትፎ ደንን መጠበቅ"],["Sululaalee miidhaman teessoo fi dhaabbiin misoomsuu","Oomishtummaa biyyee eegsisuu fi dhaqaa-biyyee ittisuu","Hirmaannaa hawaasaan bosona eegsisuu"],["Restore degraded watersheds with terraces and seedlings","Protect soil fertility and prevent erosion","Protect forests through community participation"]],
+[["በገበሬ ማሠልጠኛ ማዕከላት ተግባራዊ ሥልጠና","የልማት ሠራተኞች የመስክ ጉብኝትና ምክር","ምሳሌ አርሶ አደሮችን ማስተዋወቅና ልምድ ማካፈል"],["Giddugala leenjii qonnaan bulaa keessatti leenjii hojiirra oolmaa","Daawwannaa lafaa fi gorsa hojjettoota misoomaa","Qonnaan bulaa fakkeenyaa beeksisuu fi muuxannoo wal-jijjiirsisuu"],["Hands-on training at farmer training centers","Field visits and advice from development agents","Spotlight model farmers and share their practices"]],
+[["አዳዲስ ማህበራትን ማደራጀትና ሕጋዊ ማድረግ","የምርት ማከማቻና ማቀነባበሪያ ማስፋፋት","የገበያ መረጃና የዋጋ ትስስር ማመቻቸት"],["Waldaalee haaraa gurmeessuu fi seera qabeessa gochuu","Kuusaa fi adeemsa oomishaa babal'isuu","Odeeffannoo gabaa fi hidhata gatii mijeessuu"],["Organize and register new cooperatives","Expand produce storage and processing","Provide market information and price links"]],
+[["የሰብል ተባይና በሽታ ቅኝትና መከላከል","የእንስሳት በሽታ ክትትልና የክትባት ዘመቻ","የግብርና ግብዓት ጥራት ቁጥጥር"],["Hordoffii fi ittisa raammoo fi dhukkuba midhaanii","Hordoffii dhukkuba beeyladaa fi duula talaallii","To'annaa qulqullina galtee qonnaa"],["Scout and control crop pests and diseases","Monitor animal disease and run vaccination campaigns","Check the quality of agricultural inputs"]],
+[["ዓመታዊ የልማት ዕቅድና በጀት ማዘጋጀት","የግብርና ስታቲስቲክስና መረጃ ማደራጀት","በየሩብ ዓመቱ የአፈጻጸም ግምገማ"],["Karoora misooma waggaa fi baajeta qopheessuu","Istaatistiksii fi odeeffannoo qonnaa gurmeessuu","Madaallii raawwii kurmaana kamiyyuu"],["Prepare annual development plans and budgets","Organize agricultural statistics and data","Review performance every quarter"]]
+];
+document.getElementById('allDeps').innerHTML=deps.map((d,i)=>{const b=dbul[i];
+ return `<article class="dep" id="dep${i}"><div class="ico">${ic(d[0])}</div><h3 data-i="dt${i}"></h3><p data-i="dd${i}"></p><ul>${[0,1,2].map(k=>{L[`db${i}_${k}`]=[b[0][k],b[1][k],b[2][k]];return `<li>${ic('check')}<span data-i="db${i}_${k}"></span></li>`}).join('')}</ul></article>`}).join('');
+document.getElementById('dix').innerHTML=deps.map((d,i)=>`<a href="#dep${i}" data-dep="${i}">${ic(d[0])}<span data-i="dt${i}"></span></a>`).join('');
+document.getElementById('dix').addEventListener('click',e=>{const a=e.target.closest('[data-dep]');if(!a)return;e.preventDefault();const el=document.getElementById('dep'+a.dataset.dep);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)});
+function filterDeps(){const q=document.getElementById('dq').value.trim().toLowerCase();let n=0;
+ document.querySelectorAll('#allDeps .dep').forEach((c,i)=>{const ok=!q||c.textContent.toLowerCase().includes(q);c.style.display=ok?'':'none';const l=document.querySelector('#dix [data-dep="'+i+'"]');if(l)l.style.display=ok?'':'none';if(ok)n++});
+ document.getElementById('dnone').hidden=n>0}
+document.getElementById('dq').addEventListener('input',filterDeps);
+function spy(){if(!document.getElementById('p-departments').classList.contains('show'))return;let a=-1;
+ document.querySelectorAll('#allDeps .dep').forEach((c,i)=>{if(c.style.display!=='none'&&c.getBoundingClientRect().top<220)a=i});
+ document.querySelectorAll('#dix a').forEach((l,i)=>l.classList.toggle('on',i===a))}
+const prog=document.getElementById('prog'),topb=document.getElementById('top');
+function onScroll(){const h=document.documentElement,m=h.scrollHeight-h.clientHeight;prog.style.width=(m>0?h.scrollTop/m*100:0)+'%';topb.classList.toggle('on',h.scrollTop>600);spy()}
+addEventListener('scroll',onScroll,{passive:true});
+topb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const svc=[["sprout",["የምርጥ ግብዓት አቅርቦት","ምርጥ ዘር፣ ማዳበሪያና ኬሚካል በወቅቱና በጥራት እንዲደርስ ማስተባበር።"],["Dhiyeessii Galtee Filatamaa","Sanyii filatamaa, xaa'oo fi kemikaala yeroo fi qulqullinaan akka ga'u walitti hidhuu."],["Improved inputs","Coordinating timely supply of quality seed, fertilizer and chemicals."]],
+["cap",["የሙያ ምክርና ሥልጠና","በመስክ ቀንና በማሠልጠኛ ማዕከላት ዘመናዊ አሠራሮችን ማስተማር።"],["Gorsa fi Leenjii Ogummaa","Guyyaa dirree fi giddugala leenjii keessatti adeemsa ammayyaa barsiisuu."],["Advice and training","Teaching modern practices at field days and training centers."]],
+["shield",["የእንስሳት ጤና አገልግሎት","ክትባት፣ ሕክምናና የበሽታ ቅኝት በጤና ጣቢያዎችና በመስክ።"],["Tajaajila Fayyaa Beeyladaa","Talaallii, wal'aansa fi hordoffii dhukkubaa buufata fayyaa fi dirree keessatti."],["Animal health care","Vaccination, treatment and disease surveillance at clinics and in the field."]],
+["drop",["የመስኖ ድጋፍ","የውሃ መሳቢያ፣ የጠብታ መስኖና የውሃ ማቆሚያ ግንባታ ቴክኒካዊ ድጋፍ።"],["Deeggarsa Jallisii","Deeggarsa teeknikaa boombaa bishaanii, jallisii tuqaa fi ijaarsa kuusaa bishaanii."],["Irrigation support","Technical help with water pumps, drip systems and water storage."]],
+["users",["የህብረት ሥራ ማደራጀት","አርሶ አደሮች በማህበር ተደራጅተው ግብዓትና ገበያ እንዲያገኙ ማገዝ።"],["Gurmeessa Waldaa","Qonnaan bulaan waldaadhaan gurmaa'ee galtee fi gabaa akka argatu gargaaruu."],["Cooperative formation","Helping farmers organize to access inputs and markets."]],
+["chart",["የገበያ መረጃ","የሰብልና የእንስሳት ዋጋ መረጃ በወቅቱ ለአምራቹ ማድረስ።"],["Odeeffannoo Gabaa","Odeeffannoo gatii midhaanii fi beeyladaa yeroodhaan oomishaaf ga'uu."],["Market information","Passing current crop and livestock prices on to producers."]]];
+document.getElementById('svc').innerHTML=svc.map((d,i)=>{L['sv'+i]=[d[1][0],d[2][0],d[3][0]];L['sd'+i]=[d[1][1],d[2][1],d[3][1]];
+ return `<article class="dep"><div class="ico">${ic(d[0])}</div><div><h3 data-i="sv${i}"></h3><p data-i="sd${i}"></p></div></article>`}).join('');
+const prio=[["ምርታማነት፦ በምርጥ ዘር፣ በማዳበሪያና በዘመናዊ አሠራር በሄክታር የሚገኝን ምርት ማሳደግ።","Oomishtummaa: Sanyii filatamaa, xaa'oo fi adeemsa ammayyaadhaan oomisha hektaara tokkoo guddisuu.","Productivity: raise yields per hectare with improved seed, fertilizer and modern practice."],
+["የምግብ ዋስትና፦ ድርቅንና የዝናብ እጥረትን የሚቋቋም አሠራር በመዘርጋት ቤተሰቦችን ከምግብ እጥረት መጠበቅ።","Nageenya nyaataa: Gogiinsaa fi hanqina rooba obsuu danda'u diriirsuudhaan maatii hanqina nyaataa irraa eeguu.","Food security: protect households from shortage with systems that withstand drought and erratic rain."],
+["የአየር ንብረት ተቋቋሚነት፦ የአፈርና ውሃ ጥበቃ፣ መስኖና ድርቅ ተቋቋሚ ሰብሎችን ማስፋፋት።","Obsa jijjiirama qilleensaa: Eegumsa biyyee fi bishaanii, jallisii fi midhaan gogiinsa obsan babal'isuu.","Climate resilience: expand soil and water conservation, irrigation and drought-tolerant crops."],
+["ግብይትና እሴት መጨመር፦ አምራቹን ከገበያና ከማቀነባበሪያ ጋር ማገናኘት።","Gabaa fi bu'aa dabaluu: Oomishaan gabaa fi adeemsisaa waliin hidhuu.","Marketing and value addition: connect producers with buyers and processors."],
+["ወጣቶችና ሴቶች፦ ወጣቶችንና ሴቶችን በግብርና ሥራ ፈጠራ ማሳተፍ።","Dargaggoota fi dubartoota: Dargaggoota fi dubartoota hojii uumaa qonnaa keessatti hirmaachisuu.","Youth and women: involve young people and women in agricultural enterprise."]];
+document.getElementById('prio').innerHTML=prio.map((x,i)=>{L['pr'+i]=x;return `<li>${ic('check')}<span data-i="pr${i}"></span></li>`}).join('');
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let cur=0;
+const figs=()=>[...document.querySelectorAll('#photos figure')].filter(f=>f.style.display!=='none');
+function show(n){const f=figs();if(!f.length)return;cur=(n+f.length)%f.length;lbi.src=f[cur].querySelector('img').src.replace('w=900','w=1600');lbc.textContent=f[cur].querySelector('figcaption').textContent+'  ('+(cur+1)+'/'+f.length+')';lb.classList.add('on')}
+document.getElementById('photos').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)show(figs().indexOf(f))});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){show(cur+ +b.dataset.d)}else if(e.target!==lbi)lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
 /* language */
 function setLang(n){
@@ -372,7 +495,9 @@ function setLang(n){
   document.documentElement.lang=['am','om','en'][n];
   document.querySelectorAll('[data-i]').forEach(el=>{const v=(T[el.dataset.i]||L[el.dataset.i]);if(v&&typeof v[n]==='string')el.textContent=v[n]});
   document.querySelectorAll('[data-lang]').forEach(b=>{const on=+b.dataset.lang===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=T[el.dataset.ph][n]);
   document.title=T.brand[n];
+  filterDeps();
   try{localStorage.setItem('lang',n)}catch(e){}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(+b.dataset.lang));
